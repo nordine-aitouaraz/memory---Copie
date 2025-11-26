@@ -2,6 +2,7 @@
 import "./App.css";
 import Card from "./components/Card/card";
 import Button from "./components/Button/Button";
+import Title from "./components/Title/Title";
 
 const cardImages = [
   { src: "1", matched: false },
@@ -65,10 +66,18 @@ function App() {
     shuffleCards();
   }, []);
 
+  const isVictory = cards.length > 0 && cards.every((card) => card.matched);
+
   return (
     <div className="App">
-      <h1>Jeu de Memory</h1>
+      <Title title="Jeu de Memory" subtitle="Trouvez les paires" />
       <Button onClick={shuffleCards}>Nouvelle Partie</Button>
+
+      {isVictory && (
+        <div className="victory-message">
+          Bravo ! Vous avez gagné en {turns} tours.
+        </div>
+      )}
 
       <div className="card-grid">
         {cards.map((card) => (
