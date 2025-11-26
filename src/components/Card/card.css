@@ -1,0 +1,52 @@
+.card {
+  position: relative;
+  cursor: pointer;
+}
+
+.card div {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  display: block;
+}
+
+.card .front {
+  transform: rotateY(90deg);
+  transition: all ease-in 0.2s;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: white;
+  border: 2px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5em;
+  height: 100px;
+  border-radius: 0;
+}
+
+.card .back {
+  transition: all ease-in 0.2s;
+  transition-delay: 0.2s;
+  background: white;
+  border: 2px solid black;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5em;
+  height: 100px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.flipped .front {
+  transform: rotateY(0deg);
+  transition-delay: 0.2s;
+}
+
+.flipped .back {
+  transform: rotateY(90deg);
+  transition-delay: 0s;
+}
